@@ -1,0 +1,32 @@
+/* Lawtech · Design tokens (Brandbook abr. 2025)
+   Las páginas usan estos valores; quedan como variables para que desarrollo
+   los aplique al migrar los estilos en línea a clases. */
+:root {
+  /* Color */
+  --lt-verde: #003C31;      /* principal */
+  --lt-verde-2: #2E6B5C;    /* verde medio (píxeles sobre verde) */
+  --lt-fluor: #E7FF41;      /* acento */
+  --lt-celeste: #CDE5EF;
+  --lt-celeste-2: #9CBCCE;
+  --lt-gris: #BDBCBC;
+  --lt-blanco: #FFFFFF;
+  --lt-hueso: #FAFAF8;      /* fondo de página */
+  --lt-texto: #12302A;      /* texto sobre claro */
+  --lt-borde: #E3E8E5;
+
+  /* Tipografía */
+  --lt-serif: 'Inria Serif', Georgia, serif;          /* titulares */
+  --lt-sans: 'Inria Sans', system-ui, sans-serif;     /* apoyos y etiquetas */
+  --lt-body: 'Open Sans', system-ui, sans-serif;      /* texto corrido */
+
+  /* Espaciado y radios */
+  --lt-r-sm: 8px; --lt-r: 12px; --lt-r-lg: 20px; --lt-pill: 999px;
+  --lt-gutter: clamp(20px, 5vw, 80px);
+  --lt-max: 1240px;
+
+  /* Píxel de marca */
+  --lt-px: 11px;
+}
+html { -webkit-text-size-adjust: 100%; }
+img, video, svg { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--lt-fluor); outline-offset: 2px; }
