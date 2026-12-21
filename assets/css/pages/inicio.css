@@ -90,8 +90,9 @@ a{color:#003C31}a:hover{color:#0F5A4B}
 .cl-track{animation:clMq var(--cl-dur,27s) linear infinite !important;transform:none}
 .cl-track:hover{animation-play-state:paused !important}
 .cl-card{margin-right:clamp(16px,3vw,48px);width:clamp(230px,24vw,320px) !important;height:auto !important;min-height:0 !important}
-.cl-card>div:first-child{padding:28px 0 !important;justify-content:center !important;min-height:64px}
-.cl-card>div:nth-child(2){justify-content:center}
+.cl-card>div:first-child{padding:0 !important;justify-content:center !important;flex:none !important;height:112px}
+.cl-track{align-items:flex-start}
+.cl-card>div:nth-child(2){flex-direction:column !important;align-items:center !important;text-align:center !important;gap:8px !important}
 @keyframes clMq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.ch-mf .mfw{opacity:1;transform:none}.cl-track{animation:none !important;flex-wrap:wrap;width:auto !important}}
 @media (max-width:760px){
