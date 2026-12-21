@@ -49,19 +49,34 @@ a{color:#003C31}
 .ch-cl .stk{position:relative !important;height:auto !important;padding-bottom:48px}
 .cl-track{animation:clMq var(--cl-dur,27s) linear infinite !important;transform:none}
 .cl-track:hover{animation-play-state:paused !important}
-.cl-card{margin-right:2vw}
+.cl-card{margin-right:clamp(16px,3vw,48px);width:clamp(230px,24vw,320px) !important;height:auto !important;min-height:0 !important}
+.cl-card>div:first-child{padding:28px 0 !important;justify-content:flex-start !important;min-height:64px}
 @keyframes clMq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.ch-mf .mfw{opacity:1;transform:none}.cl-track{animation:none !important;flex-wrap:wrap;width:auto !important}}
 @media (max-width:760px){
 .hz-track{flex-direction:column !important;width:100% !important;height:300% !important;animation-name:hzY !important}
 .hz-p{width:100% !important;min-height:0 !important;height:33.3333% !important}
 @keyframes hzY{from{transform:translateY(0)}to{transform:translateY(-66.6667%)}}
-.mt-wrap{padding-top:0 !important;align-self:center !important}
-.mt-px{top:auto !important;bottom:28px;right:20px}
+.mt-wrap{padding:76px 20px 8px !important;align-self:center !important;row-gap:0 !important}
+.mt-h2{max-width:none !important}
+.cl-card{width:64vw !important}.ch-cl{--lgs:.85}
+.mt-px{position:relative !important;inset:auto !important;width:56px !important;order:-1;justify-self:start !important;margin:0 0 18px !important}
+.sv-hz{height:490vh !important}
 .sv-stk{justify-content:flex-start !important}
-.sv-track{flex-direction:column !important;width:auto !important;padding:20px 20px 0 !important;animation-name:svY !important}
-.sv-card{width:auto !important;min-height:0 !important}
-.sv-stk>:not(.sv-track){position:relative;z-index:2;background:#FAFAF8;box-shadow:0 12px 12px -4px #FAFAF8}
-@keyframes svY{from{transform:translateY(0)}to{transform:translateY(calc(100svh - 100% - 190px))}}
+.sv-ind{display:flex !important;order:3;justify-content:center;width:100%;padding:0 0 28px;margin-top:auto}
+.sv-barw{display:none !important}.sv-dots{display:inline-flex !important}
+.sv-dots>span{width:22px;height:8px;background:#003C31;opacity:.18;animation:svDot linear both;animation-timeline:--sv}
+@keyframes svDot{from{opacity:.18}to{opacity:1;background:#003C31}}
+.sv-track{position:relative;flex:1;display:block !important;width:auto !important;padding:0 !important;animation:none !important;transform:none !important}
+.sv-card{position:absolute !important;left:20px;right:20px;top:50%;translate:0 -50%;width:auto !important;min-height:0 !important}
+@keyframes svStage{0%{opacity:0;transform:translateY(60px) scale(.96)}18%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-60px)}}
+@keyframes svStage0{0%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-60px)}}
+@keyframes svStageL{0%{opacity:0;transform:translateY(60px) scale(.96)}18%,100%{opacity:1;transform:none}}
+.sv-c0{animation:svStage0 linear both !important;animation-timeline:--sv !important;animation-range:contain 2% contain 18% !important}.sv-c0 .sv-icm{animation-range:contain 2% contain 18% !important}.sv-d0{animation-range:contain 2% contain 6% !important}
+.sv-c1{animation:svStage linear both !important;animation-timeline:--sv !important;animation-range:contain 18% contain 34% !important}.sv-c1 .sv-icm{animation-range:contain 18% contain 34% !important}.sv-d1{animation-range:contain 18% contain 22% !important}
+.sv-c2{animation:svStage linear both !important;animation-timeline:--sv !important;animation-range:contain 34% contain 50% !important}.sv-c2 .sv-icm{animation-range:contain 34% contain 50% !important}.sv-d2{animation-range:contain 34% contain 38% !important}
+.sv-c3{animation:svStage linear both !important;animation-timeline:--sv !important;animation-range:contain 50% contain 66% !important}.sv-c3 .sv-icm{animation-range:contain 50% contain 66% !important}.sv-d3{animation-range:contain 50% contain 54% !important}
+.sv-c4{animation:svStage linear both !important;animation-timeline:--sv !important;animation-range:contain 66% contain 82% !important}.sv-c4 .sv-icm{animation-range:contain 66% contain 82% !important}.sv-d4{animation-range:contain 66% contain 70% !important}
+.sv-c5{animation:svStageL linear both !important;animation-timeline:--sv !important;animation-range:contain 82% contain 98% !important}.sv-c5 .sv-icm{animation-range:contain 82% contain 98% !important}.sv-d5{animation-range:contain 82% contain 86% !important}
 }
 /*/ux-fix*/
