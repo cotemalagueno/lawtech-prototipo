@@ -42,6 +42,12 @@
   function start() { if (!raf) raf = requestAnimationFrame(loop); }
   function stop() { cancelAnimationFrame(raf); raf = null; paint(performance.now()); }
   function apply() { if (mq.matches || document.hidden) stop(); else start(); }
+  // Manifiesto: el texto se revela solo al llegar a la sección (no depende del gesto)
+  var mf = document.getElementById('manifiesto');
+  if (mf && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { document.documentElement.classList.add('mf-on'); io.disconnect(); } }); }, { threshold: 0.45 });
+    io.observe(mf);
+  } else document.documentElement.classList.add('mf-on');
   setTimeout(function () { paint(performance.now()); apply(); }, 150);
   if (mq.addEventListener) mq.addEventListener('change', apply);
   document.addEventListener('visibilitychange', apply);
