@@ -45,8 +45,6 @@ a{color:#003C31}
 .mf-on .ch-mf .mfw{animation:mfUp .7s cubic-bezier(.2,.7,.2,1) both !important;animation-delay:calc(var(--i) * 55ms) !important}
 @keyframes mfUp{from{opacity:.14;transform:translateY(.5em)}to{opacity:1;transform:none}}
 .mts{animation-name:stepLit !important}
-.mtp{animation:pxOn linear both,pxFl var(--t,3.4s) ease-in-out infinite alternate !important;animation-timeline:--mt,auto !important;animation-delay:0s,var(--d,0s) !important}
-@keyframes pxFl{0%,40%{filter:opacity(1)}100%{filter:opacity(.15)}}
 @keyframes stepLit{from{opacity:.22}to{opacity:1}}
 .ch-cl .stk{position:relative !important;height:auto !important;padding-bottom:48px}
 .cl-track{animation:clMq var(--cl-dur,27s) linear infinite !important;transform:none}
@@ -56,7 +54,7 @@ a{color:#003C31}
 .cl-track{align-items:flex-start}
 .cl-card>div:nth-child(2){flex-direction:column !important;align-items:center !important;text-align:center !important;gap:8px !important}
 @keyframes clMq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion: reduce){.mtp{animation:none !important}.ch-mf .mfw{opacity:1;transform:none}.cl-track{animation:none !important;flex-wrap:wrap;width:auto !important}}
+@media (prefers-reduced-motion: reduce){.ch-mf .mfw{opacity:1;transform:none}.cl-track{animation:none !important;flex-wrap:wrap;width:auto !important}}
 @media (max-width:760px){
 .hz-track{flex-direction:column !important;width:100% !important;height:300% !important;animation-name:hzY !important}
 .hz-p{width:100% !important;min-height:0 !important;height:33.3333% !important;align-content:center !important;padding:84px 20px 24px !important}
