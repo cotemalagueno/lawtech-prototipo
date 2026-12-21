@@ -38,7 +38,7 @@ a{color:#003C31}
 @media (max-width:860px){.lt-mnav{display:block}}
 
 /*ux-fix*/
-#inicio{scroll-margin-top:96px}
+#inicio{scroll-margin-top:96px}img[src*="2f48a60a3afd466f444ce7eb83c405d0"],img[src*="/datos.jpg"]{object-position:36% 50% !important}img[src*="0d412b4fbb10f0fac758fa999301717a"],img[src*="/contratos.jpg"]{object-position:38% 50% !important}img[src*="c6b4d7d8c410242ef6639e2254e86a7c"],img[src*="/ciber.jpg"]{object-position:47% 50% !important}img[src*="c8670bdb1d1089f23e33293c3badb97c"],img[src*="/resultados.jpg"]{object-position:30% 60% !important}img[src*="21d832f186ca5df47bf9b996705ee45e"],img[src*="/nota-ley.jpg"]{object-position:36% 55% !important}img[src*="bb34ab0a2c6e61c6650902798b6a75a2"],img[src*="/nota-chambers.jpg"]{object-position:42% 55% !important}
 @keyframes rvIn{from{opacity:.45;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes svLit{from{opacity:.45;transform:translateX(-8px)}to{opacity:1;transform:none}}
 .ch-mf .mfw{display:inline-block;opacity:.14;transform:translateY(.5em);animation:none !important}
