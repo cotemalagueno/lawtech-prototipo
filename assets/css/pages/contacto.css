@@ -47,19 +47,31 @@ html{scroll-padding-top:84px}
 @keyframes stage1{0%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-60px)}}
 @media (max-width:760px){
 html{scroll-snap-type:none !important}.snp{display:none !important}
-.rv,.grow,.hz-track,.mfw,.al-s,.mtp,.mts{animation:none !important}
+@keyframes mCard{from{opacity:.45;transform:translateY(44px) scale(.96)}to{opacity:1;transform:none}}
 .ch-hz,.ch-mf,.ch-al,.ch-mt,.ch-cl{height:auto !important}
 .stk{position:relative !important;height:auto !important;overflow:visible !important}
-.hz-track{flex-direction:column;width:100% !important;transform:none !important}
-.hz-p{width:100% !important;min-height:0 !important}
-.cl-track{flex-wrap:wrap;animation:none !important;transform:none !important}
-.al-wrap{display:grid;gap:40px;max-width:100% !important}.al-s{position:relative !important;inset:auto !important;opacity:1 !important;transform:none !important}
+.hz-track{flex-direction:column;width:100% !important;transform:none !important;animation:none !important}
+.hz-p{width:100% !important;min-height:0 !important;animation:mCard linear both !important;animation-timeline:view() !important;animation-range:entry 0% cover 30% !important}
+.mfw{animation:lit linear both !important;animation-timeline:view() !important;animation-range:cover 18% cover 48% !important}
+.al-wrap{display:grid;gap:40px;max-width:100% !important}
+.al-s{position:relative !important;inset:auto !important;animation:mCard linear both !important;animation-timeline:view() !important;animation-range:entry 0% cover 30% !important}
+.mts{animation:rvIn linear both !important;animation-timeline:view() !important;animation-range:entry 0% cover 30% !important}
+.mtp{animation:pxOn linear both !important;animation-timeline:view() !important;animation-range:entry 0% cover 45% !important}
+.cl-track{display:grid !important;grid-template-columns:minmax(0,1fr);gap:24px;width:auto !important;animation:none !important;transform:none !important}
+.cl-card{width:auto !important;height:auto !important;min-height:0 !important;animation:mCard linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+.cl-card>div:first-child{padding:16px 0 !important;justify-content:flex-start !important}.cl-card img{max-height:60px !important;max-width:70% !important}
 .sv-hz,.sv-im{height:auto !important}
 .sv-stk{position:relative !important;height:auto !important;overflow:visible !important;padding:48px 0 !important}
 .sv-track{display:grid !important;grid-template-columns:minmax(0,1fr);gap:14px;width:auto !important;animation:none !important;transform:none !important;padding:24px 20px 0 !important}
-.sv-card{width:auto !important;min-height:0 !important;animation:none !important;opacity:1 !important;transform:none !important}
+.sv-card{width:auto !important;min-height:0 !important;animation:mCard linear both !important;animation-timeline:view() !important;animation-range:entry 0% cover 30% !important}
 .sv-icm{animation:icOn linear both !important;animation-timeline:view() !important;animation-range:cover 15% cover 85% !important}
 .sv-ind{display:none !important}
-.sv-li,.sv-mos,.sv-sb,.sv-zoom{animation:none !important;opacity:1 !important}
+.sv-li{animation:svLit linear both !important;animation-timeline:view() !important;animation-range:entry 10% cover 40% !important}
+.sv-sb{animation:svBar linear both !important;animation-timeline:view() !important;animation-range:entry 30% cover 55% !important}
+.sv-mos{animation:none !important}
+body::after{content:'';position:fixed;left:50%;bottom:20px;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:#003C31 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E7FF41' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v13M6 12l6 6 6-6'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:0 6px 18px rgba(0,60,49,.28);z-index:60;pointer-events:none;animation:cueBob 1.4s ease-in-out infinite,cueOut linear both;animation-timeline:auto,scroll(root);animation-range:normal,0px 420px}
+@keyframes cueBob{0%,100%{translate:0 0}50%{translate:0 8px}}
+@keyframes cueOut{0%,70%{opacity:1}100%{opacity:0;visibility:hidden}}
 }
+@media (max-width:760px) and (prefers-reduced-motion: reduce){body::after{display:none}.hz-p,.mfw,.al-s,.mts,.mtp,.cl-card,.sv-card,.sv-icm,.sv-li,.sv-sb{animation:none !important}}
 /*/ux-fix*/
