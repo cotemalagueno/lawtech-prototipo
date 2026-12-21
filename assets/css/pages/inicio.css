@@ -94,11 +94,11 @@ a{color:#003C31}a:hover{color:#0F5A4B}
 @media (prefers-reduced-motion: reduce){.ch-mf .mfw{opacity:1;transform:none}.cl-track{animation:none !important;flex-wrap:wrap;width:auto !important}}
 @media (max-width:760px){
 .hz-track{flex-direction:column !important;width:100% !important;height:300% !important;animation-name:hzY !important}
-.hz-p{width:100% !important;min-height:0 !important;height:33.3333% !important}
+.hz-p{width:100% !important;min-height:0 !important;height:33.3333% !important;align-content:center !important;padding:84px 20px 24px !important}
 @keyframes hzY{from{transform:translateY(0)}to{transform:translateY(-66.6667%)}}
 .mt-wrap{padding:76px 20px 8px !important;align-self:center !important;row-gap:0 !important}
 .mt-h2{max-width:none !important}
-.cl-card{width:64vw !important}.ch-cl{--lgs:.85}
+.cl-card{width:72vw !important}.ch-cl{--lgs:1.05}
 .mt-px{position:relative !important;inset:auto !important;width:56px !important;order:-1;justify-self:start !important;margin:0 0 18px !important}
 .sv-hz{height:490vh !important}
 .sv-stk{justify-content:flex-start !important}
