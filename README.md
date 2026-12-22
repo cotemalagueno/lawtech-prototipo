@@ -17,6 +17,7 @@ Es HTML, CSS y JavaScript sin dependencias ni paso de compilación: se abre tal 
 │   ├── index.html                              Listado con filtro por tema
 │   └── ley-proteccion-datos-personales/        Plantilla de nota
 ├── contacto/index.html                         Formulario + datos de contacto
+├── panel/                                      Demo del panel para publicar noticias (no publica de verdad: guarda en el navegador)
 └── assets/
     ├── css/tokens.css                          Design tokens de la marca (colores, tipos, radios)
     ├── css/pages/*.css                         Estilos y animaciones de cada página

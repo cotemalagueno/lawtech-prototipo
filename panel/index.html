@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de noticias Lawtech</title>
+<meta name="claude:search" content="Demo navegable de un panel para publicar noticias en el sitio de Lawtech. Se entra, se ve la lista de noticias, se escribe una con título, tema, foto y texto, se revisa la vista previa y se publica. Diseño sobrio en blanco, verde oscuro y amarillo flúor con píxeles animados. Editor de blog, gestor de contenidos simple, CMS.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inria+Serif:wght@400;700&amp;family=Open+Sans:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<div class="demo"><span><b>Demostración.</b> Nada de lo que hagas aquí cambia lawtech.cl.</span><button type="button" id="reiniciar">Empezar de cero</button></div>
+<div id="app"></div>
+<dialog id="dlg" aria-labelledby="dlg-t"></dialog>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script src="sitio.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>
