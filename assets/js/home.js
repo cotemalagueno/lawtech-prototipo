@@ -48,6 +48,21 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { document.documentElement.classList.add('mf-on'); io.disconnect(); } }); }, { threshold: 0.45 });
     io.observe(mf);
   } else document.documentElement.classList.add('mf-on');
+  // Escritorio sin soporte de animaciones por scroll (Firefox, Safari): mismo revelado con JS
+  var desk = window.matchMedia('(min-width: 761px)');
+  if (mf && !(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')) && !mq.matches) {
+    var root = document.documentElement, words = mf.querySelectorAll('.mfw'), n = words.length, tick = false;
+    function mfScroll() {
+      tick = false;
+      if (!desk.matches) { root.classList.remove('mf-js'); words.forEach(function (w) { w.style.opacity = ''; }); return; }
+      root.classList.add('mf-js');
+      var r = mf.getBoundingClientRect(), span = r.height - innerHeight;
+      var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) * 100 : 100;
+      words.forEach(function (w, i) { var a = 8 + (i / n) * 72; var k = Math.min(1, Math.max(0, (p - a) / 6)); w.style.opacity = (0.14 + 0.86 * k).toFixed(3); });
+    }
+    function req() { if (!tick) { tick = true; requestAnimationFrame(mfScroll); } }
+    window.addEventListener('scroll', req, { passive: true }); window.addEventListener('resize', req); mfScroll();
+  }
   setTimeout(function () { paint(performance.now()); apply(); }, 150);
   if (mq.addEventListener) mq.addEventListener('change', apply);
   document.addEventListener('visibilitychange', apply);

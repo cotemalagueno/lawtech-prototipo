@@ -80,6 +80,7 @@ a{color:#003C31}a:hover{color:#0F5A4B}
 #inicio{scroll-margin-top:96px}img[src*="2f48a60a3afd466f444ce7eb83c405d0"],img[src*="/datos.jpg"]{object-position:36% 50% !important}img[src*="0d412b4fbb10f0fac758fa999301717a"],img[src*="/contratos.jpg"]{object-position:38% 50% !important}img[src*="c6b4d7d8c410242ef6639e2254e86a7c"],img[src*="/ciber.jpg"]{object-position:47% 50% !important}img[src*="c8670bdb1d1089f23e33293c3badb97c"],img[src*="/resultados.jpg"]{object-position:30% 60% !important}img[src*="21d832f186ca5df47bf9b996705ee45e"],img[src*="/nota-ley.jpg"]{object-position:36% 55% !important}img[src*="bb34ab0a2c6e61c6650902798b6a75a2"],img[src*="/nota-chambers.jpg"]{object-position:42% 55% !important}
 @keyframes rvIn{from{opacity:.45;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes svLit{from{opacity:.45;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.mf-js .ch-mf{height:240vh !important}.mf-js .ch-mf .stk{position:sticky !important;top:0;height:100vh !important}.mf-js .ch-mf .mfw{animation:none !important;transition:opacity .25s linear}
 @media (max-width:760px){.ch-mf{height:100vh !important}.mf-snp2{display:none}
 .ch-mf .mfw{display:inline-block;opacity:.14;transform:translateY(.5em);animation:none !important}
 .mf-on .ch-mf .mfw{animation:mfUp .7s cubic-bezier(.2,.7,.2,1) both !important;animation-delay:calc(var(--i) * 55ms) !important}}
