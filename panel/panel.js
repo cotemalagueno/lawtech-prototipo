@@ -108,15 +108,15 @@ function editor(n) {
 <div class="q" data-q="tema"><span class="lb" id="l-tema">Tema</span><p class="ay">Sirve para que tus visitas la encuentren.</p><div class="te" role="radiogroup" aria-labelledby="l-tema">${TEMAS.map(t => `<button type="button" class="ch" role="radio" data-tema="${t}">${t}</button>`).join('')}</div></div>
 <div class="q" data-q="foto"><span class="lb">Foto</span><div id="fz"></div></div>
 <div class="q" data-q="resumen"><label for="f-resumen">Resumen</label><p class="ay">Una o dos frases. Aparecen en el listado de noticias, debajo del título.</p><textarea id="f-resumen" rows="3" maxlength="260"></textarea><p class="gu" id="g-resumen"></p></div>
+<div class="q" data-q="clave"><label for="f-clave">Lo clave <span class="opc">(opcional)</span></label><p class="ay">La idea que quieres que recuerden, en una frase. Sale destacada en la noticia, y también en el listado mientras sea la más reciente.</p><div class="ck"><textarea id="f-clave" rows="2" maxlength="160"></textarea></div><p class="gu" id="g-clave"></p></div>
 <div class="q" data-q="cuerpo"><span class="lb" id="l-cuerpo">Texto</span><p class="ay">Escríbelo aquí o pégalo desde Word. Los colores y letras se ajustan solos al diseño.</p>
 <div class="rt"><div class="tb" role="toolbar" aria-label="Formato del texto"><button type="button" data-c="h2">Subtítulo</button><button type="button" data-c="bold"><b>Negrita</b></button><button type="button" data-c="insertUnorderedList">Lista</button><button type="button" data-c="link">Enlace</button><button type="button" data-c="undo">Deshacer</button></div>
 <div class="ln" id="ln" hidden><input id="f-link" type="text" inputmode="url" placeholder="Pega aquí la dirección, por ejemplo bcn.cl" aria-label="Dirección del enlace"><button type="button" class="b p" id="ln-ok">Poner enlace</button><button type="button" class="b" id="ln-no">Cancelar</button></div>
 <div class="tx" id="f-cuerpo" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="l-cuerpo" data-ph="Empieza a escribir…"></div></div></div>
 <div class="q" data-q="autor"><span class="lb" id="l-autor">Quién la firma</span><p class="ay">Elige a alguien del equipo o escribe otro nombre.</p><div class="te" role="group" aria-labelledby="l-autor">${EQUIPO.map(x => `<button type="button" class="ch" data-au="${x[0]}">${x[0]}</button>`).join('')}<button type="button" class="ch" data-au="">Otra persona</button></div>
 <div class="lf dos"><label>Nombre<input type="text" id="f-autor" maxlength="60" autocomplete="off"></label><label>Cargo<input type="text" id="f-cargo" maxlength="90" autocomplete="off"></label></div></div>
-<div class="q"><span class="lb">Columna al costado</span><p class="ay">Es opcional. Acompaña al texto con lo que conviene ver de un vistazo. En celular queda debajo. La invitación a agendar una reunión se agrega sola.</p><div id="lado"></div></div>
-<details class="op"${d.clave || d.video ? ' open' : ''}><summary>Agregar frase destacada o video (opcional)</summary>
-<div class="q"><label for="f-clave">Frase destacada</label><p class="ay">La idea que quieres que recuerden. Sale en grande sobre fondo verde.</p><textarea id="f-clave" rows="2" maxlength="160"></textarea></div>
+<div class="q"><span class="lb">Columna al costado <span class="opc">(opcional)</span></span><p class="ay">Acompaña al texto con lo que conviene ver de un vistazo. En celular queda debajo. La invitación a agendar una reunión se agrega sola.</p><div id="lado"></div></div>
+<details class="op"${d.video ? ' open' : ''}><summary>Agregar un video (opcional)</summary>
 <div class="q"><label for="f-video">Video de YouTube</label><p class="ay">Copia el enlace del video y pégalo aquí.</p><input id="f-video" type="text" inputmode="url" placeholder="https://www.youtube.com/watch?v=…"><p class="gu" id="g-video"></p></div></details></form>
 <aside class="vp" aria-label="Vista previa"><div><div class="cab"><h2>Así se verá</h2><div><button type="button" class="ch" data-v="compu">Computador</button><button type="button" class="ch" data-v="cel">Celular</button><button type="button" class="ch" data-v="lista">En el listado</button></div></div><div class="ma" id="ma" tabindex="0" aria-label="Vista previa de la noticia"></div></div></aside></main>
 <div class="ba"><button class="b" id="tv">Ver cómo queda</button><button class="b p" data-pub>${pb}</button></div>`;
@@ -128,9 +128,11 @@ function editor(n) {
   /* En "Computador" la nota se dibuja a 980 px y se achica para que se vean las dos columnas. */
   const escala = () => { const c = $('.compu', ma); if (c) c.style.zoom = Math.min(1, ma.clientWidth / 980); };
   const mira = new ResizeObserver(() => ma.isConnected ? escala() : mira.disconnect()); mira.observe(ma);
+  /* Una noticia nueva entra primera al listado, con la tarjeta grande. */
+  const primera = () => !n.p || publicas()[0] === n;
   const previa = () => {
     const y = ma.scrollTop;
-    ma.innerHTML = vista === 'lista' ? `<div class="st"><div class="sw sg">${tarjeta(d)}</div></div>` : `<div class="st ${vista}">${articulo(d)}</div>`;
+    ma.innerHTML = vista === 'lista' ? `<div class="st"><div class="sw sg">${tarjeta(d, 0, primera())}</div></div>` : `<div class="st ${vista}">${articulo(d)}</div>`;
     escala(); ma.scrollTop = y;
     document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === vista));
   };
@@ -138,6 +140,8 @@ function editor(n) {
     const t = d.titulo.trim().length, r = d.resumen.trim().length;
     $('#g-titulo').textContent = !t ? '' : t <= 60 ? `${t} letras. Buen largo.` : `${t} letras. Google puede cortar el final, así que deja lo importante al principio.`;
     $('#g-resumen').textContent = !r ? '' : r <= 160 ? `${r} letras. Buen largo.` : `${r} letras. Si puedes, déjalo en 160.`;
+    const k = d.clave.trim().length;
+    $('#g-clave').textContent = !k ? 'Si la dejas en blanco, el recuadro no aparece.' : k <= 100 ? `${k} letras. Buen largo.` : `${k} letras. Mientras más corta, más se recuerda.`;
     $('#g-video').textContent = !d.video ? '' : youtube(d.video) ? 'Video reconocido. Se verá sobre la foto.' : 'No reconocemos ese enlace. Copia la dirección completa del video en YouTube.';
   };
   const cambio = q => {
